@@ -20,4 +20,11 @@
         public string MaNguoiDung { get; set; } = null!;
         public string HoTen { get; set; } = null!;
     }
+    public class RegisterRequestDTO
+    {
+        public string Username { get; set; } = null!;
+        public string Password { get; set; } = null!;
+        public string HoTen { get; set; } = null!;
+        public string VaiTro { get; set; } = null!; 
+    }
 }

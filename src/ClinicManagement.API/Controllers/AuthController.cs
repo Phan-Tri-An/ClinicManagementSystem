@@ -1,7 +1,8 @@
 ﻿
-using Microsoft.AspNetCore.Mvc;
-using ClinicManagement.Common.DTOs;
 using ClinicManagement.BLL.Services;
+using ClinicManagement.Common.DTOs;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace ClinicManagement.API.Controllers
 {
@@ -25,6 +26,18 @@ namespace ClinicManagement.API.Controllers
 
             return Ok(result);
         }
+        // Thêm vào AuthController.cs
+        [HttpPost("register")]
+        [Authorize(Roles = "Admin")] // Chỉ Admin mới có quyền tạo tài khoản
+        public async Task<IActionResult> Register([FromBody] RegisterRequestDTO request)
+        {
+            // Logic: Gọi xuống AuthService để kiểm tra trùng Username và lưu User mới
+            var result = await _authService.RegisterAsync(request);
+            if (!result) return BadRequest(new { message = "Tên đăng nhập đã tồn tại" });
+
+            return Ok(new { message = "Tạo tài khoản thành công" });
+        }
     }
+
 }
 
